@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NX-OS VXLAN Learning Lab</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0d1117;
+      color: #c9d1d9;
+      font-family: 'Cascadia Code', 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      padding: 32px;
+    }
+
+    .logo {
+      text-align: center;
+    }
+
+    .logo h1 {
+      font-size: 28px;
+      color: #58a6ff;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    .logo p {
+      font-size: 13px;
+      color: #8b949e;
+    }
+
+    .cards {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 32px 28px;
+      width: 280px;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s, transform 0.1s, background 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card:hover {
+      border-color: #58a6ff;
+      background: #1c2230;
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      font-size: 32px;
+      line-height: 1;
+    }
+
+    .card h2 {
+      font-size: 15px;
+      color: #e6edf3;
+    }
+
+    .card p {
+      font-size: 12px;
+      color: #8b949e;
+      line-height: 1.6;
+    }
+
+    .card .tag {
+      display: inline-block;
+      background: #21262d;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      font-size: 10px;
+      color: #8b949e;
+      padding: 2px 8px;
+      margin-top: auto;
+      align-self: flex-start;
+    }
+
+    .card:hover .tag {
+      border-color: #58a6ff;
+      color: #58a6ff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="logo">
+    <h1>NX-OS VXLAN Learning Lab</h1>
+    <p>Cisco Nexus VXLAN / EVPN — interactive CLI simulation</p>
+  </div>
+
+  <div class="cards">
+    <a class="card" href="build.html">
+      <span class="card-icon">🏗️</span>
+      <h2>Fabric Builder</h2>
+      <p>Configure a full VXLAN/EVPN fabric from scratch on blank switches. Work through 7 objectives: features, underlay, PIM, BGP EVPN, NVE, and VNIs.</p>
+      <span class="tag">Build Mode</span>
+    </a>
+
+    <a class="card" href="index2.html">
+      <span class="card-icon">🔧</span>
+      <h2>Learning Game</h2>
+      <p>Troubleshooting scenarios, sandbox environment, knowledge quiz, and reference material for mastering VXLAN fabric design.</p>
+      <span class="tag">Multi-mode</span>
+    </a>
+  </div>
+
+</body>
+</html>

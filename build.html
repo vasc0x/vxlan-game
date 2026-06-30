@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NX-OS VXLAN Fabric Builder</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="header">
+  <h1>NX-OS VXLAN Fabric Builder</h1>
+  <span class="badge">Build Mode</span>
+  <span class="badge">2 Spines · 2 Leaves · EVPN/BGP</span>
+  <div id="progress-bar-wrap">
+    <span id="progress-label">0 / 7</span>
+    <div id="header-progress"><div id="header-progress-fill" style="width:0%"></div></div>
+  </div>
+</div>
+
+<div id="app">
+
+  <!-- ── Sidebar ── -->
+  <div id="sidebar">
+
+    <div id="topo-wrap">
+      <h3>Topology</h3>
+      <svg id="topo-svg" viewBox="0 0 280 170" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+
+    <div id="dev-tabs">
+      <button class="dev-tab active" data-dev="SPINE-1" onclick="switchDevice('SPINE-1')">SPINE-1</button>
+      <button class="dev-tab"        data-dev="SPINE-2" onclick="switchDevice('SPINE-2')">SPINE-2</button>
+      <button class="dev-tab"        data-dev="LEAF-1"  onclick="switchDevice('LEAF-1')">LEAF-1</button>
+      <button class="dev-tab"        data-dev="LEAF-2"  onclick="switchDevice('LEAF-2')">LEAF-2</button>
+    </div>
+
+    <div id="obj-wrap">
+      <div id="obj-header">Objectives</div>
+      <div id="objectives-list"></div>
+    </div>
+
+  </div><!-- #sidebar -->
+
+  <!-- ── Right pane ── -->
+  <div id="right">
+
+    <div id="terminal">
+      <div id="term-output"></div>
+      <div id="term-inputbar">
+        <span id="term-prompt">SPINE-1# </span>
+        <input id="term-input" type="text" autocomplete="off" autocorrect="off"
+               autocapitalize="off" spellcheck="false" placeholder="">
+      </div>
+    </div>
+
+    <div id="ref-wrap">
+      <div id="ref-header" onclick="togglePanel('reference-panel')">
+        Reference &amp; Address Plan ▴
+      </div>
+      <div id="reference-panel"></div>
+    </div>
+
+  </div><!-- #right -->
+
+</div><!-- #app -->
+
+<script src="js/fabric.js"></script>
+<script src="js/state.js"></script>
+<script src="js/cli.js"></script>
+<script src="js/objectives.js"></script>
+<script src="js/main.js"></script>
+
+<script>
+  // Wire up header progress bar to objective completion
+  const _origRender = renderObjectives;
+  renderObjectives = function() {
+    _origRender();
+    const done  = OBJECTIVES.completedIds.size;
+    const total = OBJECTIVES.list.length;
+    const pct   = Math.round((done / total) * 100);
+    document.getElementById('progress-label').textContent = `${done} / ${total}`;
+    document.getElementById('header-progress-fill').style.width = pct + '%';
+  };
+</script>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "vxlan-fabric-game",
+  "version": "1.0.0",
+  "description": "Web-based game for learning Cisco Nexus VXLAN fabric configuration and troubleshooting",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["vxlan", "cisco", "nexus", "network", "game", "learning"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  }
+}
